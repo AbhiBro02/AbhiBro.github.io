@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abhinav Srivastava — Data Science Portfolio</title>
+  <meta name="description" content="Portfolio of Abhinav Srivastava: Data Science aspirant with M.Sc in Mathematics & Scientific Computing. Projects, skills, resume, and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121833;
+      --muted: #7d8db3;
+      --text: #e7ecff;
+      --brand: #6aa6ff;
+      --brand-2: #9b7bff;
+      --ring: rgba(106,166,255,.35);
+      --chip: #1a2347;
+      --border: #223061;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8ff;
+      --card: #ffffff;
+      --muted: #5a6b8f;
+      --text: #0f172a;
+      --brand: #2563eb;
+      --brand-2: #7c3aed;
+      --ring: rgba(37,99,235,.25);
+      --chip: #eef2ff;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(123,97,255,.25), transparent 60%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px; }
+    header {
+      position: sticky; top: 0; backdrop-filter: blur(10px);
+      background: color-mix(in oklab, var(--bg), transparent 70%);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    nav { display: flex; align-items: center; gap: 16px; padding: 12px 0; }
+    .brand { font-weight: 800; letter-spacing: .2px; }
+    .spacer { flex: 1; }
+    .navlink {
+      padding: 8px 10px; border-radius: 10px;
+    }
+    .navlink:hover { background: color-mix(in oklab, var(--brand), transparent 90%); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 12px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      color: white; font-weight: 600; border: 0; cursor: pointer;
+      box-shadow: 0 6px 20px var(--ring);
+    }
+    .btn.ghost {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .btn.small { padding: 8px 12px; border-radius: 10px; font-weight: 600; }
+    .hero {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center;
+      padding: 36px 0 24px;
+    }
+    .avatar {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: linear-gradient(140deg, var(--brand), var(--brand-2));
+      display: grid; place-content: center; font-size: 40px; color: white; font-weight: 800;
+      box-shadow: inset 0 0 0 6px color-mix(in oklab, white, transparent 85%);
+    }
+    .hero-card {
+      background: linear-gradient(180deg, color-mix(in oklab, var(--card), transparent 0%), color-mix(in oklab, var(--card), transparent 0%));
+      border: 1px solid var(--border); border-radius: 20px; padding: 22px;
+      box-shadow: 0 12px 40px -18px var(--ring);
+    }
+    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 10px 0 6px; }
+    h2 { font-size: clamp(22px, 4vw, 30px); margin: 0 0 10px; }
+    p.lead { font-size: clamp(16px, 2.6vw, 18px); color: var(--muted); margin: 10px 0 18px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted);
+      background: color-mix(in oklab, var(--chip), transparent 0%);
+      font-weight: 600; letter-spacing: .2px; font-size: 13px;
+    }
+    .stack { display: flex; flex-wrap: wrap; gap: 10px; }
+    section { padding: 10px 0 24px; }
+    .grid {
+      display: grid; gap: 16px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .card {
+      grid-column: span 12;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .card h3 { margin: 2px 0 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip {
+      padding: 6px 10px; border-radius: 999px; background: var(--chip);
+      border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--muted);
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .row > * { margin-right: 6px; }
+    .project-actions { display: flex; gap: 10px; margin-top: 10px; }
+    .project-actions a { border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; font-weight: 600; }
+    .project-actions a:hover { border-color: color-mix(in oklab, var(--brand), transparent 50%); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+    }
+    .skill { border: 1px solid var(--border); background: var(--card); border-radius: 12px; padding: 10px; font-weight: 600; }
+    .socials { display: flex; gap: 12px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--card);
+    }
+    footer { padding: 26px 0 60px; color: var(--muted); font-size: 14px; }
+    .kicker { color: var(--muted); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 12px; }
+    .theme-toggle { margin-left: 8px; }
+    @media (max-width: 900px){
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Primary">
+        <div class="brand">Abhinav<span style="color:var(--brand)">.</span></div>
+        <a class="navlink" href="#about">About</a>
+        <a class="navlink" href="#skills">Skills</a>
+        <a class="navlink" href="#projects">Projects</a>
+        <a class="navlink" href="#contact">Contact</a>
+        <div class="spacer"></div>
+        <button class="btn small theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌓 Theme</button>
+        <a class="btn small" href="#resume">⬇ Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-card">
+        <div class="row">
+          <div class="avatar" aria-hidden="true">AS</div>
+          <div>
+            <span class="pill">Data Science • Mathematics</span>
+            <h1>Abhinav Srivastava</h1>
+            <p class="lead">
+              Data Science aspirant (M.Sc. Mathematics & Scientific Computing, 2024) transitioning from JEE Mathematics teaching to applied data science. I convert messy data into clear, measurable decisions.
+            </p>
+            <div class="row" style="gap:12px; flex-wrap: wrap;">
+              <a class="btn" href="#projects">See Projects</a>
+              <a class="btn ghost" href="mailto:abhinav@example.com">Email Me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2>Quick Snapshot</h2>
+        <div class="stack" style="margin: 10px 0 14px;">
+          <span class="chip">Python</span>
+          <span class="chip">SQL</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">scikit-learn</span>
+          <span class="chip">Power BI</span>
+          <span class="chip">Tableau</span>
+          <span class="chip">Matplotlib</span>
+          <span class="chip">Statistics</span>
+          <span class="chip">EDA</span>
+          <span class="chip">Feature Engineering</span>
+        </div>
+        <div class="socials">
+          <a class="icon-btn" href="https://github.com/your-github" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 0 12.6c0 5.3 3.4 9.7 8.2 11.2.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.6-1.4-2-1.4-2-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.4-5.3-6.1 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.1 11.1 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.1 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.7 5.8-5.3 6.1.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12.1 12.1 0 0 0 24 12.6 12 12 0 0 0 12 .5z"/></svg>
+          </a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/your-linkedin" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zm7 0h3.8v2h.1c.5-1 1.8-2.2 3.8-2.2 4 0 4.8 2.6 4.8 6V23h-4v-6.5c0-1.5 0-3.5-2.2-3.5s-2.5 1.7-2.5 3.4V23h-4V8.5z"/></svg>
+          </a>
+          <a class="icon-btn" href="mailto:abhinav@example.com" aria-label="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 13 2 6.76V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6.76L12 13z"/><path d="M12 11 22 4H2l10 7z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="kicker">About</div>
+      <h2>Teacher → Data Scientist (in progress)</h2>
+      <p class="lead">
+        I currently teach JEE Mathematics and am transitioning into Data Science. I love building practical, end‑to‑end projects that solve real problems — from data cleaning and feature engineering to model deployment and dashboards.
+      </p>
+      <div class="stack" style="margin-top: 8px;">
+        <span class="pill">M.Sc. Mathematics & Scientific Computing (2024)</span>
+        <span class="pill">Open to Data Analyst / ML roles</span>
+        <span class="pill">India • IST (UTC+5:30)</span>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="kicker">Skills</div>
+      <h2>Core tools I use</h2>
+      <div class="skills-grid">
+        <div class="skill">Python</div>
+        <div class="skill">SQL</div>
+        <div class="skill">Pandas, NumPy</div>
+        <div class="skill">scikit-learn</div>
+        <div class="skill">Matplotlib</div>
+        <div class="skill">Seaborn</div>
+        <div class="skill">Power BI</div>
+        <div class="skill">Tableau</div>
+        <div class="skill">Git & GitHub</div>
+        <div class="skill">EDA & Data Cleaning</div>
+        <div class="skill">Feature Engineering</div>
+        <div class="skill">Statistics</div>
+        <div class="skill">Basics of NLP</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="kicker">Projects</div>
+      <h2>Selected work</h2>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Smart Job Recommender + Skill Gap Analyzer</h3>
+          <p>
+            End‑to‑end system that parses resumes, extracts skills, and recommends roles using TF‑IDF + cosine similarity over job embeddings. Generates a personalized skill‑gap report with learning paths.
+          </p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">NLTK</span><span class="chip">scikit‑learn</span><span class="chip">Flask</span><span class="chip">TF‑IDF</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/your-github/job-recommender" target="_blank" rel="noopener">🔗 GitHub</a>
+            <a href="#" target="_blank" rel="noopener">🧪 Demo</a>
+            <a href="#" target="_blank" rel="noopener">📝 Report</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Customer Churn Prediction</h3>
+          <p>
+            Built classification models (Logistic Regression, XGBoost) to predict churn and reduce customer loss; improved recall on minority class with class weighting and calibrated thresholds.
+          </p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">scikit‑learn</span><span class="chip">XGBoost</span><span class="chip">Imbalanced data</span><span class="chip">AUC: 0.86</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/your-github/churn-model" target="_blank" rel="noopener">🔗 GitHub</a>
+            <a href="#" target="_blank" rel="noopener">📊 Notebook</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>IPL Data Explorer (EDA)</h3>
+          <p>
+            An interactive EDA on IPL matches with insights on toss bias, venue trends, and player impact. Cleaned raw CSVs and built tidy data models for reproducible charts.
+          </p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">EDA</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/your-github/ipl-eda" target="_blank" rel="noopener">🔗 GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Sales Performance Dashboard</h3>
+          <p>
+            Business dashboard tracking revenue, margins, cohorts, and regional performance with drill‑downs and interactive filters; delivered to stakeholders via Power BI Service.
+          </p>
+          <div class="chips">
+            <span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Data Modeling</span>
+          </div>
+          <div class="project-actions">
+            <a href="#" target="_blank" rel="noopener">🔗 PBIX</a>
+            <a href="#" target="_blank" rel="noopener">📺 Live</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume">
+      <div class="kicker">Resume</div>
+      <h2>Download my resume</h2>
+      <p class="lead">Keep a copy of my latest resume for quick reference. Updated regularly.</p>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">⬇ Download Resume (PDF)</a>
+      <span class="pill" style="margin-left:10px">ATS‑friendly</span>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="kicker">Contact</div>
+      <h2>Let’s work together</h2>
+      <p class="lead">
+        I’m open to internships and entry‑level roles in Data Science / Data Analytics. The fastest way to reach me is email or LinkedIn.
+      </p>
+      <div class="row" style="gap:12px;">
+        <a class="btn" href="mailto:abhinav@example.com">✉ Email</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/your-github" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Abhinav Srivastava • Built with pure HTML & CSS • Hosted on GitHub Pages</div>
+    </footer>
+  </main>
+
+  <script>
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    function toggleTheme(){
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch(e){}
+    }
+    // restore theme
+    try {
+      const saved = localStorage.getItem('theme');
+      if(saved){ document.documentElement.setAttribute('data-theme', saved); }
+    } catch(e){}
+
+    // Improve focus styles for keyboard users
+    function handleFirstTab(e) {
+      if (e.key === 'Tab') {
+        document.body.classList.add('user-tabbing');
+        window.removeEventListener('keydown', handleFirstTab);
+      }
+    }
+    window.addEventListener('keydown', handleFirstTab);
+  </script>
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abhinav Srivastava",
+    "jobTitle": "Data Science Aspirant",
+    "email": "mailto:abhinav@example.com",
+    "url": "https://your-username.github.io/",
+    "sameAs": [
+      "https://github.com/your-github",
+      "https://www.linkedin.com/in/your-linkedin"
+    ]
+  }
+  </script>
+</body>
+</html>
